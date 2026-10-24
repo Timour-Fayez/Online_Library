@@ -1,0 +1,391 @@
+/* ==========================================================
+   Online Library - Shared Stylesheet (IS231 Phase 1)
+   ONE external file for ALL pages. No inline styles anywhere.
+   Sections:
+   1. Variables   2. Base   3. Layout   4. Header/Navbar
+   5. Footer      6. Buttons   7. Cards & Grid   8. Badges
+   9. Forms       10. Alerts & Empty state   11. Tables
+   12. Hero & Sections   13. Responsive
+   ========================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --color-primary: #1f4e79;
+  --color-primary-dark: #163a5a;
+  --color-accent: #e8a33d;
+  --color-bg: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-text: #1e2733;
+  --color-muted: #667085;
+  --color-border: #d9dfe7;
+
+  --color-success: #1d8a4e;
+  --color-success-bg: #e3f5ea;
+  --color-danger: #c0392b;
+  --color-danger-bg: #fbe9e7;
+  --color-warning: #9a6700;
+  --color-warning-bg: #fff4d6;
+
+  --font-main: "Segoe UI", Tahoma, Arial, sans-serif;
+  --radius: 8px;
+  --shadow: 0 2px 8px rgba(16, 24, 40, 0.08);
+  --container: 1100px;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+}
+
+/* ---------- 2. Base / Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--color-primary); }
+a:hover { color: var(--color-primary-dark); }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 var(--space-2); }
+p { margin: 0 0 var(--space-2); }
+ul { margin: 0; padding: 0; }
+
+/* ---------- 3. Layout ---------- */
+.container {
+  width: 92%;
+  max-width: var(--container);
+  margin: 0 auto;
+}
+
+main {
+  flex: 1;
+  padding: var(--space-4) 0;
+}
+
+/* Home page has a full-width hero, so no top padding there */
+main.home { padding-top: 0; }
+
+.page-title { margin-bottom: var(--space-3); }
+
+/* ---------- 4. Header / Navbar ---------- */
+.site-header {
+  background: var(--color-primary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 64px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.brand:hover { color: var(--color-accent); }
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  display: inline-block;
+  color: #fff;
+  text-decoration: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius);
+}
+.nav-links a:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+
+/* Add class="active" to the link of the current page */
+.nav-links a.active {
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+/* Small label showing which role the page is built for (optional) */
+.role-tag {
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* ---------- 5. Footer ---------- */
+.site-footer {
+  background: var(--color-primary-dark);
+  color: #cfd9e4;
+  padding: var(--space-3) 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+.site-footer p { margin: 0; }
+
+/* ---------- 6. Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: var(--color-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--color-primary-dark); color: #fff; }
+
+.btn-accent { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-text); }
+.btn-accent:hover { background: #d4912a; border-color: #d4912a; color: var(--color-text); }
+
+.btn-outline { background: transparent; color: var(--color-primary); }
+.btn-outline:hover { background: var(--color-primary); color: #fff; }
+
+.btn-outline-light { background: transparent; border-color: #fff; color: #fff; }
+.btn-outline-light:hover { background: #fff; color: var(--color-primary); }
+
+.btn-danger { background: var(--color-danger); border-color: var(--color-danger); }
+.btn-danger:hover { background: #962d22; border-color: #962d22; }
+
+.btn-sm { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+.btn-block { display: block; width: 100%; }
+
+/* Use on a <button disabled class="btn btn-disabled"> (e.g. Borrow on a borrowed book) */
+.btn-disabled,
+.btn:disabled {
+  background: #c5ccd6;
+  border-color: #c5ccd6;
+  color: #6b7480;
+  cursor: not-allowed;
+}
+
+/* ---------- 7. Cards & Grid ---------- */
+.grid {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-2);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.card h3 { margin: 0; font-size: 1.05rem; }
+.card .meta { margin: 0; color: var(--color-muted); font-size: 0.9rem; }
+.card-actions {
+  margin-top: auto;
+  padding-top: var(--space-1);
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.book-cover {
+  height: 150px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--color-primary), #3a7ab5);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+/* Category tiles on home / categories page */
+.category-card {
+  text-align: center;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.12);
+  color: var(--color-text);
+}
+.category-icon { font-size: 2rem; }
+
+/* ---------- 8. Badges ---------- */
+.badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-available { background: var(--color-success-bg); color: var(--color-success); }
+.badge-borrowed  { background: var(--color-danger-bg);  color: var(--color-danger); }
+
+/* ---------- 9. Forms ---------- */
+.form-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-3);
+  max-width: 480px;
+  margin: 0 auto;
+}
+.form-card.wide { max-width: 720px; }
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: var(--space-2);
+}
+.form-group label { font-weight: 600; }
+.required { color: var(--color-danger); }
+.hint { color: var(--color-muted); font-size: 0.85rem; }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  font: inherit;
+  background: #fff;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--color-accent);
+  border-color: var(--color-primary);
+}
+textarea { min-height: 120px; resize: vertical; }
+
+.checkbox-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: var(--space-2); }
+.checkbox-row input { width: auto; }
+
+.form-footer { margin-top: var(--space-2); text-align: center; font-size: 0.95rem; }
+
+/* Search / filter bar */
+.filter-bar {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  align-items: end;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+.filter-bar .form-group { margin-bottom: 0; }
+
+/* ---------- 10. Alerts & Empty state ---------- */
+.alert {
+  padding: 0.8rem 1rem;
+  margin-bottom: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+}
+.alert-success { background: var(--color-success-bg); color: var(--color-success); border-color: var(--color-success); }
+.alert-danger  { background: var(--color-danger-bg);  color: var(--color-danger);  border-color: var(--color-danger); }
+.alert-warning { background: var(--color-warning-bg); color: var(--color-warning); border-color: var(--color-warning); }
+
+.empty-state {
+  text-align: center;
+  padding: var(--space-4) var(--space-2);
+  color: var(--color-muted);
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* ---------- 11. Tables ---------- */
+.table-wrap {
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+thead th { background: #eef2f7; font-size: 0.9rem; }
+tbody tr:hover { background: #fafbfd; }
+
+/* ---------- 12. Hero & Sections ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary), #3a7ab5);
+  color: #fff;
+  padding: var(--space-4) 0;
+  text-align: center;
+}
+.hero h1 { font-size: 2.2rem; }
+.hero p { max-width: 640px; margin: 0 auto var(--space-3); color: #e6eef7; }
+.btn-group { display: flex; gap: var(--space-2); justify-content: center; flex-wrap: wrap; }
+
+.section { padding: var(--space-4) 0; }
+.section-alt { background: var(--color-surface); }
+.section-title { text-align: center; margin-bottom: var(--space-3); }
+
+.step { text-align: center; }
+.step-number {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto var(--space-1);
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 13. Responsive ---------- */
+@media (max-width: 768px) {
+  .navbar { justify-content: center; padding: var(--space-1) 0; }
+  .nav-links { justify-content: center; }
+  .hero h1 { font-size: 1.7rem; }
+}
