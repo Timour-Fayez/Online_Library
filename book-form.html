@@ -1,22 +1,84 @@
-<!-- السيكشن ده مكانه قبل body  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Book | Online Library Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
 
-<footer class="site-footer">
-  <div class="container">
-    <p>&copy; 2026 Online Library · IS231 Web Technology · Cairo University</p>
-  </div>
-</footer>
+  <p id="guard-message" class="notice notice--error container" role="alert" hidden></p>
 
+  <main id="main" class="container container--narrow" hidden>
+    <section class="page-header page-header--center">
+      <div>
+        <h1 id="form-title">Add New Book</h1>
+        <p id="form-subtitle" class="page-header__subtitle">Fill in the details below. Fields marked with * are required.</p>
+      </div>
+    </section>
 
+    <section id="not-found" class="empty-state" hidden>
+      <h2>Book Not Found</h2>
+      <p>The book you are trying to edit does not exist.</p>
+      <a href="admin-books.html" class="btn btn--primary mt-4">Back to Admin Books</a>
+    </section>
 
-<!-- السيكشن ده مكانه بعد body  -->
+    <section id="form-card" class="card form-card">
+      <p id="form-message" class="notice notice--error" role="alert" hidden></p>
+      <p id="status-note" class="notice notice--info" hidden></p>
 
-<header class="site-header">
-  <nav class="navbar container" aria-label="Main navigation">
-    <a class="brand" href="admin-dashboard.html">📚 Online Library <span class="role-tag">Admin</span></a>
-    <ul class="nav-links">
-      <li><a href="admin-dashboard.html">Dashboard</a></li>
-      <li><a href="book-form.html">Add Book</a></li>
-      <li><a href="index.html">Logout</a></li>
-    </ul>
-  </nav>
-</header>
+      <form id="book-form" action="admin-books.html" method="get">
+        <div class="form-group">
+          <label for="title">Book Title <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="title" name="title" minlength="2" maxlength="100"
+                 placeholder="e.g. Clean Code" required>
+        </div>
+
+        <div class="form-group">
+          <label for="author">Author Name <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="author" name="author" pattern="[A-Za-z .-]+"
+                 title="Letters, spaces, dots, and hyphens only."
+                 placeholder="e.g. Robert C. Martin" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category <span class="required" aria-hidden="true">*</span></label>
+          <select id="category" name="category" required>
+            <option value="" disabled selected>Select a category</option>
+            <option value="Computer Science">Computer Science</option>
+            <option value="History">History</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Science">Science</option>
+            <option value="Literature">Literature</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description <span class="required" aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="4" minlength="20" maxlength="500"
+                    placeholder="Write a summary of the book (at least 20 characters)..." required></textarea>
+        </div>
+
+        <div class="form-actions">
+          <a href="admin-books.html" class="btn btn--outline">Cancel</a>
+          <button type="submit" id="submit-btn" class="btn btn--primary">Add Book</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>&copy; 2026 Online Library. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/book-form.js"></script>
+</body>
+</html>

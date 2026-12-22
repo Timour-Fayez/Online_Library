@@ -1,24 +1,55 @@
-<!-- السيكشن ده مكانه قبل body  -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Online Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+  <header class="navbar" id="navbar"></header>
 
-<footer class="site-footer">
-  <div class="container">
-    <p>&copy; 2026 Online Library · IS231 Web Technology · Cairo University</p>
-  </div>
-</footer>
+  <main class="container container--narrow">
+    <section class="card form-card login-card">
+      <h1>Login to Your Account</h1>
+      <p>Enter your credentials below to access your library account.</p>
 
+      <p id="login-error" class="notice notice--error" role="alert" hidden></p>
 
+      <form id="login-form" action="catalogue.html" method="get">
+        <div class="form-group field">
+          <label for="login-username" class="field__label">Username <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="login-username" name="username" class="field__control"
+                 placeholder="Enter your username" required>
+        </div>
 
+        <div class="form-group field">
+          <label for="login-password" class="field__label">Password <span class="required" aria-hidden="true">*</span></label>
+          <input type="password" id="login-password" name="password" class="field__control"
+                 placeholder="••••••••" required>
+        </div>
 
-<!-- السيكشن ده مكانه بعد body  -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary btn--block">Login</button>
+        </div>
+      </form>
 
-<header class="site-header">
-  <nav class="navbar container" aria-label="Main navigation">
-    <a class="brand" href="index.html">📚 Online Library</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="categories.html">Categories</a></li>
-      <li><a href="login.html">Login</a></li>
-      <li><a href="signup.html">Sign up</a></li>
-    </ul>
-  </nav>
-</header>
+      <div class="form-footer">
+        <p>Don't have an account? <a href="signup.html" class="text-link">Sign up now</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>&copy; 2026 Online Library. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

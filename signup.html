@@ -1,25 +1,80 @@
-<!-- السيكشن ده مكانه قبل body  -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Up | Online Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="signup-page">
+  <header class="navbar" id="navbar"></header>
 
-<footer class="site-footer">
-  <div class="container">
-    <p>&copy; 2026 Online Library · IS231 Web Technology · Cairo University</p>
-  </div>
-</footer>
+  <main class="container container--narrow">
+    <section class="card form-card signup-card">
+      <h1>Create a New Account</h1>
+      <p>Fill in your details below to register for an Online Library account.</p>
 
+      <p id="signup-feedback" role="status" hidden></p>
 
+      <form id="signup-form" action="login.html" method="get">
+        <div class="form-group field">
+          <label for="username" class="field__label">Username <span class="required" aria-hidden="true">*</span></label>
+          <input type="text" id="username" name="username" class="field__control"
+                 minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+"
+                 title="3 to 20 characters: letters, digits, and underscores only."
+                 placeholder="e.g. omar_hassan" required>
+        </div>
 
+        <div class="form-group field">
+          <label for="email" class="field__label">Email Address <span class="required" aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" class="field__control"
+                 placeholder="e.g. student@example.edu" required>
+        </div>
 
+        <div class="form-group field">
+          <label for="password" class="field__label">Password <span class="required" aria-hidden="true">*</span></label>
+          <input type="password" id="password" name="password" class="field__control"
+                 minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9]).{8,}"
+                 title="At least 8 characters, including an uppercase letter, a lowercase letter, and a digit."
+                 placeholder="At least 8 characters" required>
+        </div>
 
-<!-- السيكشن ده مكانه بعد body  -->
+        <div class="form-group field">
+          <label for="confirm-password" class="field__label">Confirm Password <span class="required" aria-hidden="true">*</span></label>
+          <input type="password" id="confirm-password" name="confirm_password" class="field__control"
+                 placeholder="Re-enter your password" required>
+        </div>
 
-<header class="site-header">
-  <nav class="navbar container" aria-label="Main navigation">
-    <a class="brand" href="index.html">📚 Online Library</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="categories.html">Categories</a></li>
-      <li><a href="login.html">Login</a></li>
-      <li><a href="signup.html">Sign up</a></li>
-    </ul>
-  </nav>
-</header>
+        <div class="form-group field">
+          <label for="role" class="field__label">Account Role <span class="required" aria-hidden="true">*</span></label>
+          <select id="role" name="role" class="field__control" required>
+            <option value="" disabled selected>Select your role</option>
+            <option value="user">User</option>
+            <option value="admin">Administrator</option>
+          </select>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary btn--block">Create Account</button>
+        </div>
+      </form>
+
+      <div class="form-footer">
+        <p>Already have an account? <a href="login.html" class="text-link">Login here</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>&copy; 2026 Online Library. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>
