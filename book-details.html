@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Details | Online Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar"></header>
+
+  <main id="page" class="container" hidden>
+    <p class="breadcrumb"><a href="catalogue.html">Catalogue</a> / Book details</p>
+
+    <div id="message" class="message" role="status" hidden></div>
+
+    <section id="not-found" class="empty-state" hidden>
+      <h2>Book Not Found</h2>
+      <p id="not-found-text">The requested book does not exist or has been removed.</p>
+      <a class="btn btn-primary mt-4" href="catalogue.html">Back to catalogue</a>
+    </section>
+
+    <article id="book-details" class="card book-details">
+      <div id="book-cover" class="book-cover" aria-hidden="true"></div>
+      <div class="details-info">
+        <h1 id="book-title"></h1>
+        <p class="muted">by <span id="book-author"></span></p>
+
+        <div>
+          <span id="book-status" class="badge"></span>
+        </div>
+
+        <dl class="meta-list">
+          <dt>Category</dt><dd id="book-category"></dd>
+        </dl>
+
+        <p id="borrow-info" class="notice notice--info" hidden></p>
+
+        <h2>Description</h2>
+        <p id="book-description" class="description"></p>
+
+        <div class="actions mt-4">
+          <button type="button" id="action-btn" class="btn btn-primary">Borrow</button>
+          <a class="btn btn-secondary" href="catalogue.html">Back to catalogue</a>
+          <a class="btn btn-outline" href="my-borrowed-books.html">My Borrowed Books</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>&copy; 2026 Online Library. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/book-details.js"></script>
+</body>
+</html>

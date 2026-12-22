@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile | Online Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="navbar" id="navbar"></header>
+
+  <main id="main" class="container" hidden>
+    <div class="page-header">
+      <div>
+        <h1>Your Profile</h1>
+        <p class="page-header__subtitle">View your account details and update your email address.</p>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="summary-title">
+      <div class="profile-grid">
+        <div class="panel">
+          <h2 id="summary-title">Account Summary</h2>
+          <dl class="meta-list">
+            <dt>Username</dt><dd id="summary-username"></dd>
+            <dt>Email</dt><dd id="summary-email"></dd>
+            <dt>Role</dt><dd id="summary-role"></dd>
+          </dl>
+          <p class="mt-4 mb-4"><strong id="borrowed-count">0 books</strong> borrowed right now.</p>
+          <p id="borrowed-empty" class="muted" hidden>No active borrowed books.</p>
+          <ul id="borrowed-list" hidden></ul>
+        </div>
+
+        <div class="panel">
+          <h2>Update Email</h2>
+          <div id="form-message" hidden></div>
+          <form id="email-form">
+            <div class="field">
+              <label class="field__label" for="email">Email Address <span class="required" aria-hidden="true">*</span></label>
+              <input class="field__control" type="email" id="email" name="email" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>&copy; 2026 Online Library. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
