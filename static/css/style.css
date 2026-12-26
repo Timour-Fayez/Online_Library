@@ -2230,3 +2230,38 @@ button.btn--delete:hover, button.btn--danger:hover { background: var(--danger-ho
 /* A picture cover already shows the title. */
 .cover--cs .cover__title, .cover--eng .cover__title,
 .cover--bus .cover__title, .cover--hum .cover__title { display: none; }
+
+/* ---------- Light / dark mode ---------- */
+button[type="submit"].theme-button {
+  color: var(--text); background: var(--surface); border-color: var(--border-strong); box-shadow: none;
+}
+button[type="submit"].theme-button:hover { color: var(--text); background: var(--bg); }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --border: #334155;
+  --border-strong: #475569;
+  --text: #f1f5f9;
+  --text-muted: #a8b5c8;
+  --primary-soft: #312e81;
+  --success-bg: #064e3b;
+  --success-text: #a7f3d0;
+  --danger-bg: #7f1d1d;
+  --danger-text: #fecaca;
+  --warning-bg: #78350f;
+  --warning-text: #fde68a;
+  --info-bg: #312e81;
+  --info-text: #e0e7ff;
+}
+/* Text in the primary colour needs to be lighter on a dark background. */
+html[data-theme="dark"] a:not(.btn),
+html[data-theme="dark"] .navbar__username,
+html[data-theme="dark"] .btn-secondary:not(:hover),
+html[data-theme="dark"] .btn-outline:not(:hover),
+html[data-theme="dark"] .btn--outline:not(:hover),
+html[data-theme="dark"] .btn--edit:not(:hover) { color: #c7d2fe; }
+html[data-theme="dark"] .hero .btn { color: #3730a3; background: #fff; }
+html[data-theme="dark"] .delete-dialog { color: var(--text); background: var(--surface); }
+html[data-theme="dark"] input[type="file"]::file-selector-button { color: #e0e7ff; }
