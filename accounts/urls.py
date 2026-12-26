@@ -10,7 +10,6 @@ urlpatterns = [
     path('login/', views.RoleLoginView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('profile/', views.profile, name='profile'),
-    path('theme/', views.toggle_theme, name='toggle_theme'),
     path('check-username/', views.check_username, name='check_username'),
     path('check-email/', views.check_email, name='check_email'),
 ]

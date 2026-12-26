@@ -35,8 +35,8 @@ Then open http://127.0.0.1:8000/   (Django admin: http://127.0.0.1:8000/admin/)
   Library admin       admin1        Admin1234
   Library user        student1      Student1234
 
-The demo books and their covers were added through the Add Book and Edit Book
-pages.
+The demo books were added through the Add Book page. student1 currently holds
+"The Great Gatsby".
 
 
 3. PROJECT LAYOUT
@@ -159,9 +159,7 @@ ACTIONS (borrow, return, delete)
 - Several copies of one title are separate rows.
 - Empty search fields show all books.
 - Search runs when the form is submitted (GET), replacing Phase 2's live filter.
-- The home page shows up to ten Available books to everyone.
-- A Light / Dark button saves the choice in a "theme" cookie (POST
-  /accounts/theme/). No localStorage and no JavaScript are used for it.
+- The home page shows up to three Available books to everyone.
 - The Phase 2 profile page is kept in addition to the eight project pages.
 - delete-book.html became the delete confirmation page, used when JavaScript is
   off; with JavaScript a Cancel / Delete dialog is shown.
