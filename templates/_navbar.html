@@ -1,0 +1,46 @@
+<header class="navbar">
+  <div class="navbar__inner">
+    <a href="{% url 'home' %}" class="navbar__logo" aria-label="Online Library home">
+      <span class="navbar__logo-icon" aria-hidden="true">📚</span>
+      <span>Online<strong>Library</strong></span>
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="navbar__toggle-input">
+    <label for="nav-toggle" class="navbar__toggle-label" aria-label="Toggle navigation menu">☰</label>
+
+    {% with page=request.resolver_match.view_name %}
+    <nav class="navbar__menu" aria-label="Main navigation">
+      <ul class="navbar__links">
+        <li><a href="{% url 'home' %}" {% if page == 'home' %}class="active" aria-current="page"{% endif %}>Home</a></li>
+        {% if user.is_authenticated %}
+          {% if user.role == 'admin' %}
+            <li><a href="{% url 'library:manage_list' %}" {% if page == 'library:manage_list' %}class="active" aria-current="page"{% endif %}>Admin Dashboard</a></li>
+            <li><a href="{% url 'library:book_add' %}" {% if page == 'library:book_add' %}class="active" aria-current="page"{% endif %}>Add Book</a></li>
+          {% else %}
+            <li><a href="{% url 'library:catalogue' %}" {% if page == 'library:catalogue' %}class="active" aria-current="page"{% endif %}>Catalogue</a></li>
+            <li><a href="{% url 'library:my_books' %}" {% if page == 'library:my_books' %}class="active" aria-current="page"{% endif %}>My Borrowed Books</a></li>
+          {% endif %}
+          <li><a href="{% url 'accounts:profile' %}" {% if page == 'accounts:profile' %}class="active" aria-current="page"{% endif %}>Profile</a></li>
+        {% endif %}
+      </ul>
+
+      {% if user.is_authenticated %}
+        <span class="navbar__username">{{ user.username }}</span>
+        <form method="post" action="{% url 'accounts:logout' %}" class="inline-form">
+          {% csrf_token %}
+          <button type="submit" class="btn btn--outline btn--sm">Log out</button>
+        </form>
+      {% else %}
+        <a href="{% url 'accounts:login' %}" class="btn btn--outline btn--sm">Login</a>
+        <a href="{% url 'accounts:signup' %}" class="btn btn--primary btn--sm">Sign Up</a>
+      {% endif %}
+
+      <form method="post" action="{% url 'accounts:toggle_theme' %}" class="inline-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="btn btn--sm theme-button">{% if request.COOKIES.theme == 'dark' %}☀️ Light{% else %}🌙 Dark{% endif %}</button>
+      </form>
+    </nav>
+    {% endwith %}
+  </div>
+</header>

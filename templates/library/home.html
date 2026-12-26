@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+  <section class="hero-section hero">
+    <h1>Welcome to the FCAI Online Library</h1>
+    <p>Browse through the titles, borrow books online, and track your active borrowings.</p>
+    {% if not user.is_authenticated %}
+      <a href="{% url 'accounts:login' %}" class="btn btn-primary">Login to Explore Library</a>
+    {% elif user.role == 'admin' %}
+      <a href="{% url 'library:manage_list' %}" class="btn btn-primary">Manage Library Books</a>
+    {% else %}
+      <a href="{% url 'library:catalogue' %}" class="btn btn-primary">Browse &amp; Borrow Books</a>
+    {% endif %}
+  </section>
+
+  <div class="section-header"><h2>Featured Books</h2></div>
+  {% if books %}
+    <div class="grid">
+      {% for book in books %}{% include 'library/_book_card.html' %}{% endfor %}
+    </div>
+  {% else %}
+    <p class="muted">No books are currently available in the library.</p>
+  {% endif %}
+{% endblock %}

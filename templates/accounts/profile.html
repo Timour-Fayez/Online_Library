@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Your Profile</h1>
+      <p class="page-header__subtitle">View your account details and update your email address.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="profile-grid">
+      <div class="panel">
+        <h2>Account Summary</h2>
+        <dl class="meta-list">
+          <dt>Username</dt><dd>{{ user.username }}</dd>
+          <dt>Email</dt><dd>{{ user.email }}</dd>
+          <dt>Role</dt><dd>{{ user.get_role_display }}</dd>
+        </dl>
+        {% if user.role == 'user' %}
+          <p class="mt-4 mb-4"><strong>{{ borrowed|length }} book{{ borrowed|length|pluralize }}</strong> borrowed right now.</p>
+          <ul>
+            {% for book in borrowed %}
+              <li><a href="{% url 'library:book_detail' book.pk %}">{{ book.title }}</a> — {{ book.author }}</li>
+            {% empty %}
+              <li class="muted">No active borrowed books.</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+
+      <div class="panel">
+        <h2>Update Email</h2>
+        <form id="email-form" method="post" data-email-url="{% url 'accounts:check_email' %}">
+          {% csrf_token %}
+          {% include '_field.html' with field=form.email %}
+          <button class="btn btn-primary" type="submit">Save Changes</button>
+        </form>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/validation.js' %}"></script>
+  <script src="{% static 'js/profile.js' %}"></script>
+{% endblock %}

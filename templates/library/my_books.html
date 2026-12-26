@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}My Borrowed Books{% endblock %}
+{% block content %}
+  <section class="page-header">
+    <div>
+      <h1>My Borrowed Books</h1>
+      <p>View your active borrowings and return books to the catalogue.</p>
+    </div>
+    <p class="results-count">{{ books|length }} book{{ books|length|pluralize }} borrowed</p>
+  </section>
+
+  {% if books %}
+    <div class="books books--grid">
+      {% for book in books %}{% include 'library/_book_card.html' with show_return=True %}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <p>You have not borrowed any books yet.</p>
+      <a href="{% url 'library:catalogue' %}" class="btn btn-primary mt-4">Browse Catalogue</a>
+    </div>
+  {% endif %}
+{% endblock %}

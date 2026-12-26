@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block title %}Book Details{% endblock %}
+{% block content %}
+  <p class="breadcrumb"><a href="{% url 'library:catalogue' %}">Catalogue</a> / Book details</p>
+
+  <article class="book-details">
+    <div class="book-cover {% if not book.cover %}{{ book.cover_class }}{% endif %}" aria-hidden="true">
+      {% if book.cover %}
+        <img src="{{ book.cover.url }}" alt="">
+      {% else %}
+        <span class="cover__title">{{ book.title }}</span>
+      {% endif %}
+    </div>
+    <div class="details-info">
+      <h1>{{ book.title }}</h1>
+      <p class="muted">by {{ book.author }}</p>
+      <div><span class="badge {% if book.is_available %}badge-available{% else %}badge-borrowed{% endif %}">{{ book.status }}</span></div>
+
+      <dl class="meta-list">
+        <dt>Category</dt><dd>{{ book.category }}</dd>
+      </dl>
+
+      {% if not book.is_available %}
+        <p class="notice notice--info">
+          {% if book.borrowed_by == user %}You borrowed this book{% else %}This book is currently borrowed by another user{% endif %} on {{ book.borrow_date|date:"j M Y" }}.
+        </p>
+      {% endif %}
+
+      <h2>Description</h2>
+      <p class="description">{{ book.description|linebreaksbr }}</p>
+
+      <div class="actions mt-4">
+        {% if book.is_available %}
+          <form method="post" action="{% url 'library:borrow' book.pk %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Borrow</button>
+          </form>
+        {% elif book.borrowed_by == user %}
+          <form method="post" action="{% url 'library:return' book.pk %}" class="inline-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary">Return</button>
+          </form>
+        {% endif %}
+        <a class="btn btn-secondary" href="{% url 'library:catalogue' %}">Back to catalogue</a>
+        <a class="btn btn-outline" href="{% url 'library:my_books' %}">My Borrowed Books</a>
+      </div>
+    </div>
+  </article>
+{% endblock %}

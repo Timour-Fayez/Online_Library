@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Catalogue{% endblock %}
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1>Catalogue</h1>
+      <p class="page-header__subtitle">Search by title, author, or category. Any book marked Available can be borrowed.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <form method="get" action="{% url 'library:catalogue' %}" class="filters panel" role="search">
+      {% for field in form %}{% include '_field.html' %}{% endfor %}
+      <div class="filters__actions actions">
+        <button class="btn btn-primary" type="submit">Search</button>
+        <a class="btn btn-outline" href="{% url 'library:catalogue' %}">Clear filters</a>
+      </div>
+    </form>
+
+    <div class="page-header">
+      <h2>{% if filtered %}Search results{% else %}All books{% endif %}</h2>
+      <p class="results-count">{{ books|length }} book{{ books|length|pluralize }}{% if filtered %} found{% endif %}</p>
+    </div>
+
+    {% if books %}
+      <div class="books books--grid">
+        {% for book in books %}{% include 'library/_book_card.html' %}{% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <p>{% if filtered %}No books match your search. Try different words or clear the filters.{% else %}The library has no books yet. Please check back later.{% endif %}</p>
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}

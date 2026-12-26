@@ -1,0 +1,29 @@
+<article class="book">
+  <div class="cover {% if not book.cover %}{{ book.cover_class }}{% endif %}" aria-hidden="true">
+    {% if book.cover %}
+      <img src="{{ book.cover.url }}" alt="">
+    {% else %}
+      <span class="cover__title">{{ book.title }}</span>
+    {% endif %}
+  </div>
+  <div class="book-body">
+    <h3 class="book__title">
+      {% if user.role == 'user' %}<a href="{% url 'library:book_detail' book.pk %}">{{ book.title }}</a>{% else %}{{ book.title }}{% endif %}
+    </h3>
+    <p>Author: {{ book.author }}</p>
+    <p>Category: {{ book.category }}</p>
+    <p class="badge {% if book.is_available %}badge-available{% else %}badge-borrowed{% endif %}">{{ book.status }}</p>
+    {% if user.role == 'user' %}
+      <div class="book__actions actions mt-4">
+        <a class="btn btn-outline btn-sm" href="{% url 'library:book_detail' book.pk %}">View details</a>
+        {% if show_return %}
+          <form method="post" action="{% url 'library:return' book.pk %}" class="inline-form">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'library:my_books' %}">
+            <button type="submit" class="btn btn-outline btn-sm">Return book</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{% if book %}Edit Book{% else %}Add New Book{% endif %}{% endblock %}
+{% block main_class %}container--narrow{% endblock %}
+{% block content %}
+  <section class="page-header page-header--center">
+    <div>
+      <h1>{% if book %}Edit Book{% else %}Add New Book{% endif %}</h1>
+      <p class="page-header__subtitle">Fill in the details below. Fields marked with * are required.</p>
+    </div>
+  </section>
+
+  <section class="card form-card">
+    {% if book %}
+      <p class="notice notice--info">Current status: {{ book.status }}. Status and borrower are managed by Borrow and Return only.</p>
+    {% endif %}
+    <form id="book-form" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="notice notice--error">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}{% include '_field.html' %}{% endfor %}
+      <div class="form-actions">
+        <a href="{% url 'library:manage_list' %}" class="btn btn--outline">Cancel</a>
+        <button type="submit" class="btn btn--primary">{% if book %}Save Changes{% else %}Add Book{% endif %}</button>
+      </div>
+    </form>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/validation.js' %}"></script>
+  <script src="{% static 'js/book-form.js' %}"></script>
+{% endblock %}

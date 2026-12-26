@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Sign Up{% endblock %}
+{% block body_class %}signup-page{% endblock %}
+{% block content %}
+  <section class="card form-card signup-card">
+    <h1>Create a New Account</h1>
+    <p>Fill in your details below to register for an Online Library account.</p>
+
+    <form id="signup-form" method="post" action="{% url 'accounts:signup' %}"
+          data-username-url="{% url 'accounts:check_username' %}"
+          data-email-url="{% url 'accounts:check_email' %}">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="notice notice--error">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form %}{% include '_field.html' %}{% endfor %}
+      <div class="form-actions">
+        <button type="submit" class="btn btn--primary btn--block">Create Account</button>
+      </div>
+    </form>
+
+    <div class="form-footer">
+      <p>Already have an account? <a href="{% url 'accounts:login' %}" class="text-link">Login here</a></p>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/validation.js' %}"></script>
+  <script src="{% static 'js/signup.js' %}"></script>
+{% endblock %}

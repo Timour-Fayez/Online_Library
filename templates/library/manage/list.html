@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Manage Books{% endblock %}
+{% block content %}
+  <section class="page-header">
+    <div>
+      <h1>Book Management</h1>
+      <p class="page-header__subtitle">View, edit, and remove books from the library catalogue.</p>
+    </div>
+    <a href="{% url 'library:book_add' %}" class="btn btn--primary btn--lg">+ Add New Book</a>
+  </section>
+
+  <section class="toolbar" aria-label="Search and filter books">
+    <form method="get" action="{% url 'library:manage_list' %}" role="search">
+      {{ form.search }}
+      {{ form.category }}
+      {{ form.status }}
+      <button type="submit" class="btn btn--secondary">Search</button>
+      <a class="btn btn--outline" href="{% url 'library:manage_list' %}">Clear filters</a>
+    </form>
+  </section>
+  {% if form.errors %}<div class="notice notice--error" role="alert">{{ form.errors }}</div>{% endif %}
+
+  <p class="result-count">Showing {{ books|length }} of {{ total }} book{{ total|pluralize }}</p>
+
+  {% if books %}
+    <div class="table-responsive">
+      <table class="data-table">
+        <caption class="visually-hidden">List of books in the library catalogue</caption>
+        <thead>
+          <tr>
+            <th scope="col">Book ID</th><th scope="col">Title</th><th scope="col">Author</th>
+            <th scope="col">Category</th><th scope="col">Status</th>
+            <th scope="col">Borrowed By</th><th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for book in books %}
+            <tr>
+              <td>{{ book.pk }}</td>
+              <td>{{ book.title }}</td>
+              <td>{{ book.author }}</td>
+              <td>{{ book.category }}</td>
+              <td><span class="badge {% if book.is_available %}badge--available{% else %}badge--borrowed{% endif %}">{{ book.status }}</span></td>
+              <td>{{ book.borrowed_by.username|default:"—" }}</td>
+              <td>
+                <div class="table-actions">
+                  <a class="btn btn--edit btn--sm" href="{% url 'library:book_edit' book.pk %}">Edit</a>
+                  {# data-confirm opens the dialog. A borrowed book has none: the server refuses and says why. #}
+                  <form method="post" action="{% url 'library:book_delete' book.pk %}" class="inline-form"
+                        {% if book.is_available %}data-confirm="{{ book.title }}"{% endif %}>
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn--delete btn--sm">Delete</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif filtered %}
+    <div class="empty-state"><p>No books match your search filters.</p></div>
+  {% else %}
+    <div class="empty-state">
+      <p>No books have been added to the library yet.</p>
+      <a href="{% url 'library:book_add' %}" class="btn btn--primary mt-4">+ Add First Book</a>
+    </div>
+  {% endif %}
+
+  <dialog id="delete-dialog" class="delete-dialog">
+    <h2>Delete book?</h2>
+    <p>The book "<strong id="delete-name"></strong>" will be deleted permanently. This action cannot be undone.</p>
+    <div class="actions mt-4">
+      <button type="button" id="delete-cancel" class="btn btn--outline" autofocus>Cancel</button>
+      <button type="button" id="delete-ok" class="btn btn--danger">Delete</button>
+    </div>
+  </dialog>
+{% endblock %}
+{% block scripts %}
+  <script src="{% static 'js/delete-dialog.js' %}"></script>
+{% endblock %}

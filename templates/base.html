@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en"{% if request.COOKIES.theme == 'dark' %} data-theme="dark"{% endif %}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | Online Library</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  {% include '_navbar.html' %}
+
+  <main id="main" class="container {% block main_class %}{% endblock %}">
+    {% for message in messages %}
+      <p class="notice notice--{{ message.tags }}" role="status">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>IS231 Web Technology Project Phase 3 | FCAI Cairo University 2026-2027</p>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
